@@ -1,0 +1,26 @@
+---
+import '../styles/footer.css';
+import { me } from '../data/site';
+---
+
+<footer class="edge" id="contact">
+  <div class="wrap">
+    <h2>Have something that needs testing?</h2>
+    <a class="mail" href={`mailto:${me.email}`}>
+      {me.email}
+    </a>
+    <div class="acts">
+      <button type="button" id="copy">
+        Copy email
+      </button>
+    </div>
+    <p class="end">
+      {me.links.map(([t, u]) => (
+        <a href={u}>{t}</a>
+      ))}
+      <span>
+        Indonesia <time id="clock"></time> UTC+7
+      </span>
+    </p>
+  </div>
+</footer>
