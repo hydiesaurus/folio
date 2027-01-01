@@ -72,3 +72,47 @@ export const projects: Project[] = [
     links: [['opendata.jatimprov.go.id', 'https://opendata.jatimprov.go.id/']],
   },
 ];
+
+export const jobs = [
+  {
+    role: 'Software Quality Assurance',
+    at: 'Profile Image Studio',
+    when: 'Oct 2025 – Apr 2026',
+    start: 33,
+    months: 7,
+    text: 'Planned and ran end-to-end manual and automated tests to validate performance and scalability. Reported bugs with recommendations, and checked every release against business requirements.',
+  },
+  {
+    role: 'Product Manager',
+    at: 'Rakamin Academy',
+    when: 'Oct 2025 – Nov 2025',
+    start: 33,
+    months: 2,
+    text: 'Researched user needs and pain points, then wrote the product requirement document for the proposed solution, with weekly tasks and coaching.',
+  },
+  {
+    role: 'IT Project-Product Manager',
+    at: 'Havedev',
+    when: 'Sept 2024 – Sept 2025',
+    start: 20,
+    months: 13,
+    text: 'Ran planning, tracking and delivery with Scrum and Jira. Kept product, engineering and QA aligned, and delivery within scope and budget.',
+  },
+  {
+    role: 'QA Engineer',
+    at: 'Havedev',
+    when: 'Jun 2024 – Sept 2025',
+    start: 17,
+    months: 16,
+    text: 'Did manual and exploratory testing and supported test automation. Tracked defects and test cases with Jira and CI/CD tools, and documented procedures and bug reports.',
+  },
+  {
+    role: 'Teaching Assistant',
+    at: 'Kampus Mengajar 5, MBKM',
+    when: 'Feb 2023 – Jun 2023',
+    start: 1,
+    months: 5,
+    text: 'Taught basic programming and computational thinking, improved the school website, and helped teachers with digital tools.',
+  },
+];
+export const span = 42;

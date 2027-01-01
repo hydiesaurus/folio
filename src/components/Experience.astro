@@ -1,0 +1,41 @@
+---
+import '../styles/experience.css';
+import { motif } from '../lib/motifs';
+import { jobs, span } from '../data/site';
+---
+
+<section class="exp edge" id="experience">
+  <div class="wrap">
+    <h2>Where I’ve worked</h2>
+    <div class="years" aria-hidden="true">
+      {[2023, 2024, 2025, 2026].map((y, i) => (
+        <span style={`left:${((i * 12) / span) * 100}%`}>{y}</span>
+      ))}
+    </div>
+    <ul style={`--tile:${motif('kawung').tile}`}>
+      {jobs.map((j) => (
+        <li>
+          <div class="track" aria-hidden="true">
+            <div
+              class:list={['bar', { late: (j.start + j.months) / span > 0.7 }]}
+              style={`left:${(j.start / span) * 100}%;width:${(j.months / span) * 100}%`}
+            >
+              <i></i>
+              <b></b>
+              <span data-months={j.months}>{j.months} months</span>
+            </div>
+          </div>
+          <div>
+            <h3>{j.role}</h3>
+            <p>
+              {j.at}
+              <br />
+              {j.when}
+            </p>
+          </div>
+          <p>{j.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
