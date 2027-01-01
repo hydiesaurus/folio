@@ -1,0 +1,185 @@
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/* Colours and sizes used on the whole site */
+:root {
+  color-scheme: light;
+  --indigo: #22308f;
+  --night: #080807; /* text */
+  --stone: #e8e8e3; /* page background */
+  --line: #c9c9c0; /* thin borders */
+  --tint: #c9d1f2; /* pale blue */
+  --mid: #8794d8; /* light blue */
+  --g: max(16px, 1.8vw); /* space at the page edges */
+  --big: clamp(36px, 4.6vw, 72px); /* size of section headings */
+}
+
+/* Reset and basic elements */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 54px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--night);
+  letter-spacing: -0.01em;
+  font:
+    500 17px/1.45 'Host Grotesk',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--big);
+}
+
+h3 {
+  font-size: clamp(23px, 2vw, 31px);
+  line-height: 1.08;
+}
+
+/* Links and keyboard focus */
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+a:hover {
+  text-decoration-style: wavy;
+}
+
+:focus-visible {
+  outline: 3px solid var(--night);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+svg,
+canvas {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--night);
+  border: 0;
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: var(--indigo);
+  }
+}
+
+/* Layout */
+.wrap {
+  padding-inline: var(--g);
+}
+
+section,
+footer {
+  position: relative;
+}
+
+/* Tumpal: the row of triangles on the edge of a batik cloth */
+:where(.edge) {
+  --ground: var(--stone);
+}
+
+.edge {
+  background: var(--ground);
+}
+
+.edge::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 44px;
+  pointer-events: none;
+  background: conic-gradient(from 155.6deg at 50% 0, var(--ground) 48.8deg, #0000 0) 50%
+    0/40px 44px repeat-x;
+}
+
+.intro + .edge::before,
+.exp + .edge::before {
+  display: none;
+}
+
+/* White buttons, for the indigo sections */
+.acts button {
+  background: #fff;
+  color: var(--indigo);
+}
+
+@media (hover: hover) {
+  .acts button:hover {
+    background: var(--tint);
+  }
+}
+
+/* For visitors who asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
