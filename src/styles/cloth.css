@@ -1,0 +1,8 @@
+/* Batik cloth */
+.cloth {
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: manipulation;
+  background: var(--tile) 0 0 / var(--s) var(--s) var(--bg);
+}

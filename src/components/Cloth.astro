@@ -1,0 +1,11 @@
+---
+import '../styles/cloth.css';
+import { motif, type MotifId } from '../lib/motifs';
+interface Props {
+  id: MotifId;
+}
+const { id } = Astro.props;
+const m = motif(id);
+---
+
+<div class="cloth" data-cloth={id} style={`--bg:${m.bg};--tile:${m.tile}`}></div>

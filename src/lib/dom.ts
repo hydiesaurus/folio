@@ -1,4 +1,3 @@
-/* Small helpers shared by the scripts */
 export const $ = <T extends Element = HTMLElement>(
   s: string,
   el: ParentNode = document,

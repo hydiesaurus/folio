@@ -5,7 +5,7 @@ export const me = {
   role: 'QA engineer',
   email: 'hydie.code@gmail.com',
   description:
-    'hydie is a QA engineer in Indonesia, working in manual, API and automated testing for web, e-commerce and government platforms.',
+    'hydie is a QA engineer in Indonesia, working in manual, API and automated testing for web, e-commerce, ERPs, and government platforms.',
   links: [
     ['LinkedIn', 'https://linkedin.com/in/hydie'],
     ['GitHub', 'https://github.com/hydiesaurus'],
