@@ -2,16 +2,19 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
 ---
 
 <Base>
   <Header />
   <main id="top">
     <Hero />
+    <Projects />
   </main>
 </Base>
 
 <script>
   import '../scripts/menu';
   import '../scripts/lens';
+  import '../scripts/sway';
 </script>

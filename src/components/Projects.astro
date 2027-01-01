@@ -1,0 +1,27 @@
+---
+import '../styles/projects.css';
+import Cloth from './Cloth.astro';
+import { projects } from '../data/site';
+---
+
+<section class="work edge" id="work">
+  <div class="wrap">
+    <h2>Selected Work</h2>
+    <ul class="rack">
+      {projects.map((p) => (
+        <li>
+          <Cloth id={p.motif} />
+          <h3>{p.name}</h3>
+          <p class="role">{p.role}</p>
+          <p>{p.text}</p>
+          <p class="links">
+            {p.links.map(([t, u]) => (
+              <a href={u}>{t}</a>
+            ))}
+            {p.note && <span>{p.note}</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
