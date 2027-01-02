@@ -23,4 +23,5 @@ const bugs = cloths.find((c) => c.id === id)!.bugs;
       <svg viewBox="0 0 100 100" aria-hidden="true" set:html={m.broken(i + 1)} />
     </button>
   ))}
+  <template set:html={m.good} />
 </div>

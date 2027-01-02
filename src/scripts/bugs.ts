@@ -145,8 +145,10 @@ function wrong(cloth: HTMLElement, e: MouseEvent) {
     tile.className = 'wrong';
     tile.style.left = c * size + 'px';
     tile.style.top = r * size + 'px';
+    tile.append($<HTMLTemplateElement>('template', cloth).content.cloneNode(true));
     cloth.prepend(tile);
-    setTimeout(() => tile.remove(), 700);
+    wobble($('.core', tile), cloth.dataset.cloth === 'iccn' ? '50px 100px' : '50px 50px');
+    setTimeout(() => tile.remove(), 900);
     navigator.vibrate?.([40, 30, 40]);
   }
 
@@ -172,6 +174,20 @@ addEventListener(
   },
   { passive: true },
 );
+
+/* Shake */
+function wobble(part: HTMLElement, origin: string) {
+  if (calm) return;
+  part.style.transformOrigin = origin;
+  const frames = Array.from({ length: 49 }, (_, i) => {
+    const t = i / 48,
+      swing = Math.exp(-4.2 * t) * Math.sin(t * Math.PI * 2 * 4) * (1 - t);
+    return {
+      transform: `translateX(${(swing * 5).toFixed(2)}px) rotate(${(swing * 13).toFixed(2)}deg)`,
+    };
+  });
+  part.animate(frames, { duration: 850 });
+}
 
 function ripple(cloth: HTMLElement, bug: HTMLElement) {
   if (calm) return;
