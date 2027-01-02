@@ -1,0 +1,29 @@
+/* Intro */
+.intro {
+  padding-block: clamp(80px, 12vw, 200px) clamp(20px, 3vw, 50px);
+}
+
+.intro p {
+  font:
+    700 clamp(36px, 6vw, 108px)/1.04 'Host Grotesk',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+
+.intro .word {
+  display: inline-block;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.intro::before {
+  display: none;
+}
