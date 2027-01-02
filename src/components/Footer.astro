@@ -1,6 +1,6 @@
 ---
 import '../styles/footer.css';
-import { me } from '../data/site';
+import { me, total } from '../data/site';
 ---
 
 <footer class="edge" id="contact">
@@ -14,6 +14,9 @@ import { me } from '../data/site';
         Copy email
       </button>
     </div>
+    <p id="verdict">
+      You’ve found <b data-count>0</b> of the {total} bugs on this page.
+    </p>
     <p class="end">
       {me.links.map(([t, u]) => (
         <a href={u}>{t}</a>

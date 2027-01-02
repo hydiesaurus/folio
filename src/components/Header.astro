@@ -1,6 +1,6 @@
 ---
 import '../styles/header.css';
-import { me } from '../data/site';
+import { me, total } from '../data/site';
 ---
 
 <header>
@@ -16,6 +16,12 @@ import { me } from '../data/site';
     </a>
   </nav>
   <div class="right">
+    <button type="button" id="log-open" aria-haspopup="dialog">
+      Bugs{' '}
+      <span>
+        <b data-count>0</b>/{total}
+      </span>
+    </button>
     <a class="contact" href="#contact">
       Contact
     </a>

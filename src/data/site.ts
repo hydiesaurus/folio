@@ -73,6 +73,226 @@ export const projects: Project[] = [
   },
 ];
 
+type Bug = [title: string, expected: string, actual: string];
+export const cloths: { id: MotifId; name: string; bugs: Bug[] }[] = [
+  {
+    id: 'kawung',
+    name: 'Kawung, the big cloth',
+    bugs: [
+      [
+        'Petal turned the wrong way',
+        'Four petals point to the four corners.',
+        'One petal leans 22 degrees off.',
+      ],
+      ['Petal is missing', 'Every kawung has four petals.', 'One has three.'],
+      [
+        'Seed lies sideways',
+        'Each seed runs along its petal.',
+        'One seed lies across its petal.',
+      ],
+      [
+        'Petal stopped growing',
+        'All petals are the same length.',
+        'One is about half as long.',
+      ],
+      ['Petal has no seed', 'Every petal holds one seed.', 'One petal is empty.'],
+      [
+        'Petal slid over the centre',
+        'Petals meet in the middle without touching.',
+        'One petal covers the centre.',
+      ],
+      [
+        'Petal is too thin',
+        'All petals are the same width.',
+        'One is less than half as wide.',
+      ],
+      [
+        'Seed is too big',
+        'All seeds are the same size.',
+        'One seed nearly fills its petal.',
+      ],
+    ],
+  },
+  {
+    id: 'batik',
+    name: 'Batik recognition',
+    bugs: [
+      [
+        'Flower is missing a petal',
+        'Every flower has eight petals.',
+        'One flower has seven.',
+      ],
+      [
+        'Flower lost its centre',
+        'A dot sits in the middle of each flower.',
+        'One flower has a hole there.',
+      ],
+      [
+        'Petal leans on its neighbour',
+        'Petals are spaced evenly.',
+        'One petal touches the next.',
+      ],
+      [
+        'Petal is too short',
+        'All eight petals are the same length.',
+        'One is half as long.',
+      ],
+      [
+        'Centre grew too large',
+        'The centre is a small dot.',
+        'One centre covers the base of its petals.',
+      ],
+    ],
+  },
+  {
+    id: 'gold',
+    name: 'Berkah Arifin',
+    bugs: [
+      [
+        'Gem slipped out of its setting',
+        'The gem sits in the middle of the rings.',
+        'One gem sits up and to the right.',
+      ],
+      ['Gem is missing', 'Every setting holds a gem.', 'One setting is empty.'],
+      [
+        'Ring is the wrong size',
+        'All rings are the same size.',
+        'One ring is much smaller.',
+      ],
+      [
+        'Gem set at an angle',
+        'Every gem stands on its point.',
+        'One gem lies on its side.',
+      ],
+      [
+        'Gem too big for its setting',
+        'All gems are the same size.',
+        'One is almost twice as big.',
+      ],
+    ],
+  },
+  {
+    id: 'gym',
+    name: 'WinnerGym',
+    bugs: [
+      [
+        'Barbell loaded unevenly',
+        'Two plates on each side.',
+        'One barbell has a single plate on the right.',
+      ],
+      [
+        'Barbell is not level',
+        'Every barbell is horizontal.',
+        'One tips up on the right.',
+      ],
+      [
+        'Wrong plate on the bar',
+        'Both outer plates are the same height.',
+        'The left one is less than half as tall.',
+      ],
+      [
+        'Plate slid along the bar',
+        'Plates sit at the ends of the bar.',
+        'One plate is in the middle.',
+      ],
+      [
+        'Barbell has no bar',
+        'A bar joins the plates.',
+        'One set of plates floats on its own.',
+      ],
+    ],
+  },
+  {
+    id: 'maja',
+    name: 'Majadigi SuperApp',
+    bugs: [
+      [
+        'Connection misses its node',
+        'Lines join every pair of nodes.',
+        'One line swings away from its node.',
+      ],
+      ['Node has no core', 'Each hub has a dark dot inside.', 'One hub is blank.'],
+      [
+        'Hub drifted off centre',
+        'Lines cross in the middle of the hub.',
+        'One hub sits too far right.',
+      ],
+      ['Hub shrank', 'All hubs are the same size.', 'One is half as wide.'],
+      ['Connection is missing', 'Four lines leave every hub.', 'One hub has three.'],
+    ],
+  },
+  {
+    id: 'iccn',
+    name: 'ICCN',
+    bugs: [
+      [
+        'Window missing from a tower',
+        'Six windows on the tall tower.',
+        'One tower has five.',
+      ],
+      ['House has no door', 'Every house has a door.', 'One has no way in.'],
+      [
+        'Roof block slid sideways',
+        'The block sits in the middle of the roof.',
+        'One hangs over the edge.',
+      ],
+      [
+        'Round window is too big',
+        'All round windows are the same size.',
+        'One nearly fills the wall.',
+      ],
+      [
+        'Two windows ran together',
+        'Windows come in separate pairs.',
+        'One pair is a single wide window.',
+      ],
+    ],
+  },
+  {
+    id: 'data',
+    name: 'Satu Data',
+    bugs: [
+      [
+        'Outlier in the dots',
+        'The corner dots are the smallest.',
+        'One corner dot is three times too big.',
+      ],
+      [
+        'Data point is missing',
+        'Four large dots in every group.',
+        'One group has three.',
+      ],
+      [
+        'Dot is out of line',
+        'Dots sit on an even grid.',
+        'One dot has moved to the right.',
+      ],
+      [
+        'Large dot shrank',
+        'The four middle dots are the largest.',
+        'One of them is tiny.',
+      ],
+      [
+        'Edge dot grew',
+        'Edge dots are smaller than the middle ones.',
+        'One edge dot is just as big.',
+      ],
+    ],
+  },
+];
+export const hides = (cloth: string) => (cloth === 'kawung' ? 5 : 3);
+export const total = cloths.reduce((n, c) => n + hides(c.id), 0);
+export const pool = cloths.flatMap((c) =>
+  c.bugs.map(([title, expected, actual], i) => ({
+    id: `${c.id}-${i + 1}`,
+    n: i,
+    cloth: c.id,
+    title,
+    expected,
+    actual,
+  })),
+);
+
 export const jobs = [
   {
     role: 'Software Quality Assurance',

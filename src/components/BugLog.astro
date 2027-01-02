@@ -1,0 +1,80 @@
+---
+import '../styles/bugs.css';
+import { pool, cloths, hides, total } from '../data/site';
+---
+
+<dialog id="log" aria-labelledby="log-title">
+  <div class="log-head">
+    <h2 id="log-title">Bug log</h2>
+    <button type="button" id="log-close">
+      Close
+    </button>
+  </div>
+  <p>
+    {total} bugs shipped with this site on purpose. Find an odd tile to read its report.
+    Refresh the page for a new set.
+  </p>
+  {cloths.map((c) => (
+    <section>
+      <h3>
+        {c.name}{' '}
+        <span>
+          <b data-in={c.id}>0</b>/{hides(c.id)}
+        </span>
+      </h3>
+      <ol>
+        {pool.map(
+          (b) =>
+            b.cloth === c.id && (
+              <li data-ticket={b.id} hidden={b.n >= hides(c.id)}>
+                <p class="tid">
+                  <span data-no></span>
+                  <span class="when-fixed">Found</span>
+                  <button type="button" class="when-open" data-go={b.id}>
+                    Take me there
+                  </button>
+                </p>
+                <div class="when-fixed">
+                  <h4>{b.title}</h4>
+                  <p>
+                    <b>Expected</b> {b.expected}
+                  </p>
+                  <p>
+                    <b>Actual</b> {b.actual}
+                  </p>
+                </div>
+              </li>
+            ),
+        )}
+      </ol>
+    </section>
+  ))}
+  <button type="button" id="reopen">
+    Hide new bugs
+  </button>
+</dialog>
+<div id="report" role="status" aria-live="polite" hidden>
+  <div class="tid">
+    <span id="rep-id"></span>
+    <button type="button" id="rep-close" aria-label="Close report">
+      Close
+    </button>
+  </div>
+  <h3 id="rep-title"></h3>
+  <dl>
+    <div>
+      <dt>Expected</dt>
+      <dd id="rep-exp"></dd>
+    </div>
+    <div>
+      <dt>Actual</dt>
+      <dd id="rep-act"></dd>
+    </div>
+    <div>
+      <dt>Left</dt>
+      <dd id="rep-res"></dd>
+    </div>
+  </dl>
+  <button type="button" id="rep-next"></button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
